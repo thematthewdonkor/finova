@@ -1,5 +1,6 @@
 import { defineRelations } from "drizzle-orm";
 import { pgTable, text, timestamp, boolean, index } from "drizzle-orm/pg-core";
+import { createSelectSchema } from "drizzle-orm/zod";
 
 export const user = pgTable("user", {
   id: text("id").primaryKey(),
@@ -72,6 +73,8 @@ export const verification = pgTable(
   },
   (table) => [index("verification_identifier_idx").on(table.identifier)],
 );
+
+const userSelectSchema = createSelectSchema(user); //use it to validate form
 
 export const relations = defineRelations(
   { user, session, account, verification },
