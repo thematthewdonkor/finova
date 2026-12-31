@@ -1,0 +1,15 @@
+import { Hono } from "hono";
+import type { AuthType } from "@/lib/auth";
+import auth from "../auth/[...all]/route";
+
+const app = new Hono<{ Variables: AuthType }>({
+  strict: false,
+});
+
+const routes = [auth] as const;
+
+routes.forEach((route) => {
+  app.basePath("/api").route("/", route);
+});
+
+export default app;
